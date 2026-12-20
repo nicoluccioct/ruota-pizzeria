@@ -9,6 +9,23 @@ sale e si entra nel menu. Sotto: menu, impasto, ordine su WhatsApp, dove siamo e
 Idea partita dal video di Aman Singh (sito "HI-FIRE"): del video è ripreso solo il meccanismo
 (pizza che gira su un palco bloccato), non nome, testi, foto o la trovata del vinile.
 
+## Online
+
+- Sito: https://nicoluccioct.github.io/ruota-pizzeria/
+- Codice: https://github.com/nicoluccioct/ruota-pizzeria
+
+Il sito è pubblicato con **GitHub Pages** (il servizio gratuito di GitHub che trasforma un repository
+in un sito). Per aggiornarlo dopo una modifica, dalla cartella `pizzeria-scroll`:
+
+```bash
+git add .
+git commit -m "descrivi cosa hai cambiato"
+git push
+```
+
+Dopo circa un minuto il link mostra la versione nuova. Su GitHub non vanno gli originali delle immagini,
+gli screenshot, il file per il cliente e `plan.md` (elenco in `.gitignore`).
+
 ## Come provarlo
 
 Dalla cartella del progetto:
