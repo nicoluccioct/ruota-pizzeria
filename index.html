@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="it">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruota · Pizzeria a legna ad Adrano</title>
+<meta name="description" content="Ruota, pizzeria a legna ad Adrano sotto l'Etna. Quattro pizze che sorgono dal vulcano, ordine su WhatsApp. Sito dimostrativo.">
+<meta name="theme-color" content="#170e19">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css">
+<link rel="preload" as="image" href="img/pizze/margherita.webp" imagesrcset="img/pizze/margherita-720.webp 720w, img/pizze/margherita.webp 1200w" imagesizes="(max-width: 860px) 62vw, 38vw" fetchpriority="high">
+<link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Ruota, torna su">Ruota</a>
+  <nav class="nav__links" aria-label="Sezioni">
+    <a href="#menu">Menu</a><a href="#impasto">L'impasto</a><a href="#dove">Dove siamo</a>
+  </nav>
+  <a class="pill pill--light nav__order" href="#ordina">Ordina <span class="nav__count" id="navCount" hidden>0</span></a>
+</header>
+
+<main id="top">
+  <!-- ============ IL PALCO: la serata passa mentre scorri ============ -->
+  <section class="stage" id="stage" aria-label="Le quattro pizze della sera">
+    <div class="stage__pin" id="pin">
+      <div class="sky" id="sky"><div class="stars" id="stars"></div></div>
+
+      <!-- Titolo: sta DIETRO la pizza, così quando lei sorge non si confondono -->
+      <div class="hero" id="hero">
+        <p class="eyebrow" data-k="sottotitolo"></p>
+        <h1 class="hero__title">Ruota</h1>
+        <p class="hero__sub" data-k="frase"></p>
+      </div>
+
+      <div class="suns" id="suns"></div>
+
+      <!-- Etna e Adrano: stesso riquadro 1600x900 per ogni strato, così restano allineati -->
+      <svg class="layer" id="far" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <filter id="fumo" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+          <filter id="bagliore" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+        </defs>
+        <path class="plume" d="M800 312 C 830 250, 900 210, 1010 180 C 1120 150, 1240 170, 1360 150" fill="none" stroke="rgba(255,230,210,.2)" stroke-width="46" stroke-linecap="round" filter="url(#fumo)"/>
+        <path class="far-fill" d="M0 640 C 180 600, 330 540, 470 480 C 560 440, 640 380, 720 330 L 760 316 L 842 314 L 880 330 C 960 380, 1050 432, 1160 480 C 1230 512, 1280 520, 1320 516 C 1370 512, 1420 540, 1600 600 L 1600 900 L 0 900 Z"/>
+        <g id="lava">
+          <path d="M812 318 C 820 360, 846 392, 860 430 C 874 468, 900 492, 930 530" fill="none" stroke="#ff8a3c" stroke-width="5" stroke-linecap="round" filter="url(#bagliore)"/>
+          <path d="M812 318 C 820 360, 846 392, 860 430 C 874 468, 900 492, 930 530" fill="none" stroke="#ffd08a" stroke-width="1.5" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <svg class="layer" id="mid" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path class="mid-fill" d="M0 700 C 160 660, 300 690, 460 650 C 600 616, 720 660, 880 640 C 1040 620, 1180 668, 1340 640 C 1450 620, 1530 640, 1600 650 L 1600 900 L 0 900 Z"/>
+      </svg>
+
+      <div class="floaters" id="floaters" aria-hidden="true"></div>
+
+      <div class="near" id="near" aria-hidden="true">
+        <svg class="layer" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+          <g fill="#170e19">
+            <path d="M0 780 C 200 760, 420 770, 600 752 C 800 734, 1000 760, 1200 748 C 1380 738, 1500 752, 1600 760 L 1600 900 L 0 900 Z"/>
+            <rect x="300" y="742" width="46" height="24"/><rect x="350" y="730" width="38" height="36"/>
+            <rect x="430" y="728" width="52" height="34"/><rect x="486" y="716" width="40" height="46"/>
+            <rect x="560" y="712" width="60" height="50"/><rect x="624" y="724" width="48" height="40"/><rect x="676" y="704" width="40" height="60"/>
+            <!-- il castello normanno -->
+            <path d="M740 640 h80 v-14 h-12 v8 h-14 v-8 h-12 v8 h-14 v-8 h-12 v8 h-16 Z M744 640 h72 v120 h-72 Z"/>
+            <rect x="830" y="716" width="56" height="46"/><rect x="890" y="700" width="34" height="62"/>
+            <path d="M940 760 v-44 a 28 28 0 0 1 56 0 v44 Z"/><rect x="964" y="672" width="8" height="18"/>
+            <rect x="1004" y="720" width="70" height="42"/><rect x="1078" y="730" width="44" height="32"/>
+            <rect x="1130" y="738" width="40" height="26"/><rect x="1176" y="726" width="50" height="38"/><rect x="1232" y="740" width="44" height="24"/>
+          </g>
+          <g class="windows" id="windows" fill="#ffcf8a">
+            <rect x="362" y="742" width="5" height="7"/><rect x="500" y="730" width="6" height="8"/><rect x="446" y="740" width="5" height="7"/>
+            <rect x="578" y="728" width="6" height="8"/><rect x="640" y="736" width="5" height="7"/><rect x="690" y="720" width="6" height="8"/>
+            <rect x="772" y="672" width="5" height="9"/><rect x="790" y="712" width="5" height="8"/><rect x="848" y="730" width="6" height="8"/>
+            <rect x="902" y="716" width="5" height="8"/><rect x="1022" y="734" width="6" height="8"/><rect x="1050" y="738" width="5" height="7"/>
+            <rect x="1094" y="742" width="5" height="7"/><rect x="1192" y="740" width="6" height="7"/><rect x="1148" y="748" width="5" height="6"/>
+          </g>
+        </svg>
+        <div class="apron"></div>
+      </div>
+
+      <!-- Racconto a sinistra, scheda a destra: cambiano con la pizza -->
+      <div class="story" id="story">
+        <p class="eyebrow" id="storyNum"></p>
+        <h2 class="story__title" id="storyTitle"></h2>
+        <p class="story__text" id="storyText"></p>
+      </div>
+      <article class="card" id="card" aria-live="polite">
+        <p class="eyebrow" id="cardNum"></p>
+        <h3 class="card__name" id="cardName"></h3>
+        <ul class="ing" id="cardIng"></ul>
+        <div class="card__row">
+          <span class="card__price" id="cardPrice"></span>
+          <button class="pill pill--light" type="button" id="cardAdd">+ Aggiungi</button>
+        </div>
+      </article>
+
+      <div class="hud">
+        <div class="hud__clock"><span>Ora ad Adrano</span><b id="clock">18:30</b></div>
+        <ol class="steps" id="steps"></ol>
+        <div class="hud__hint" id="hint">Scorri</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MENU ============ -->
+  <section class="section section--menu" id="menu">
+    <div class="wrap">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">Il menu</p>
+        <h2 class="section__title">Otto pizze, <em>un</em> forno.</h2>
+        <p class="section__lead">Le quattro del palco più le classiche. Aggiungi quelle che vuoi: l'ordine parte su WhatsApp.</p>
+      </header>
+      <ul class="menu" id="menuList"></ul>
+      <p class="note" data-trial>Prezzi di prova: la pizzeria è inventata.</p>
+    </div>
+  </section>
+
+  <!-- ============ IMPASTO ============ -->
+  <section class="section section--dough" id="impasto">
+    <div class="wrap">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">L'impasto</p>
+        <h2 class="section__title">Lento a crescere, <em>veloce</em> a cuocere.</h2>
+      </header>
+      <div class="numbers" id="numbers"></div>
+    </div>
+  </section>
+
+  <!-- ============ ORDINA ============ -->
+  <section class="section section--order" id="ordina">
+    <div class="wrap order">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">Ordina</p>
+        <h2 class="section__title">Il tuo ordine, <em>su</em> WhatsApp.</h2>
+        <p class="section__lead">Scegli, poi premi il pulsante: si apre WhatsApp con il messaggio già scritto. Lo invii tu.</p>
+      </header>
+      <div class="order__grid">
+        <div class="order__list" data-reveal>
+          <ul id="cartList"></ul>
+          <p class="order__empty" id="cartEmpty">Ancora niente. Aggiungi una pizza dal menu o dal palco.</p>
+          <div class="order__total"><span>Totale</span><b id="cartTotal">€ 0,00</b></div>
+        </div>
+        <form class="order__form" id="orderForm" data-reveal style="--i:1" novalidate>
+          <label>Nome<input name="nome" autocomplete="given-name" required placeholder="Come ti chiami"></label>
+          <fieldset><legend>Come</legend>
+            <label class="radio"><input type="radio" name="modo" value="Ritiro in pizzeria" checked> Ritiro</label>
+            <label class="radio"><input type="radio" name="modo" value="Consegna a domicilio"> Consegna</label>
+          </fieldset>
+          <label class="addr" id="addrField" hidden>Indirizzo<input name="indirizzo" autocomplete="street-address" placeholder="Via e numero, Adrano"></label>
+          <label>Orario<select name="orario" id="timeSelect"></select></label>
+          <label>Note<input name="note" placeholder="Allergie, impasto ben cotto…"></label>
+          <button class="pill pill--lava" type="submit">Invia l'ordine su WhatsApp</button>
+          <p class="form__msg" id="formMsg" role="status"></p>
+          <p class="note" data-trial>Numero WhatsApp di prova: cambialo in <code>js/config.js</code>.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DOVE SIAMO ============ -->
+  <section class="section section--where" id="dove">
+    <div class="wrap where">
+      <div data-reveal>
+        <p class="eyebrow">Dove siamo</p>
+        <h2 class="section__title">Sotto il <em>castello</em>, con l'Etna davanti.</h2>
+        <p class="section__lead" id="addr"></p>
+        <div class="where__links">
+          <a class="pill pill--light" id="mapsLink" target="_blank" rel="noopener">Apri in Maps</a>
+          <a class="pill pill--ghost" id="phoneLink"></a>
+        </div>
+      </div>
+      <table class="hours" data-reveal style="--i:1"><caption class="eyebrow">Orari</caption><tbody id="hours"></tbody></table>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__mark"><span class="wordmark" id="wordmark">RUOTA</span></div>
+  <div class="footer__row">
+    <span>Pizzeria a legna · Adrano (CT)</span>
+    <span data-trial>Sito dimostrativo: pizzeria, indirizzo, prezzi e numero sono inventati. Immagini generate.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/scroll.js"></script>
+<script src="js/palco.js"></script>
+<script src="js/sito.js"></script>
+</body>
+</html>

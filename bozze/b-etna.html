@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bozza B · Sotto l'Etna · Ruota</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  /* BOZZA B — "Sotto l'Etna". Idea: la pizza sorge da dietro il vulcano come un sole, la sera,
+     sopra i tetti di Adrano. Scena a strati che si muovono a velocità diverse. */
+  html, body { background: #1a1220; }
+  :root { --text: #fbefe2; --muted: #d9c2b4; --accent: #ffb36b; --line: rgba(251,239,226,.18); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { color: var(--text); font: 400 16px/1.55 Inter, system-ui, sans-serif; letter-spacing: -0.01em; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+
+  .stage { height: 380svh; position: relative; }
+  .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+
+  .sky { position: absolute; inset: 0;
+    background: linear-gradient(180deg,
+      color-mix(in oklab, #1b1638, #3a4a8a var(--k)) 0%,
+      color-mix(in oklab, #3b2448, #c86a6a var(--k)) 52%,
+      color-mix(in oklab, #5a2c3c, #ffb070 var(--k)) 78%,
+      color-mix(in oklab, #6e3438, #ffd29a var(--k)) 100%); --k: 0%; }
+  .stars { position: absolute; inset: 0 0 40% 0; opacity: var(--stars, 1);
+    background-image: radial-gradient(1.2px 1.2px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 28% 8%, #fff 50%, transparent 51%), radial-gradient(1.4px 1.4px at 44% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 63% 12%, #fff 50%, transparent 51%), radial-gradient(1.2px 1.2px at 78% 26%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 90% 9%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 6% 34%, #fff 50%, transparent 51%), radial-gradient(1.3px 1.3px at 54% 4%, #fff 50%, transparent 51%); }
+
+  .disc { position: absolute; left: 50%; top: 0; width: min(38vw, 46svh); aspect-ratio: 1; will-change: transform; }
+  /* alone da sole dietro la pizza (la foto ha lo sfondo trasparente) */
+  .disc::before { content: ""; position: absolute; inset: -28%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,190,110,.55), rgba(255,150,90,.18) 55%, transparent 75%); }
+  .disc img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 18px 30px rgba(40,10,20,.35)); }
+
+  svg.layer { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
+
+  nav { position: absolute; inset: 0 0 auto 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 22px clamp(18px, 4vw, 48px); }
+  .logo { font: 400 26px/1 Gloock; }
+  .links { display: flex; gap: 28px; font-size: 14px; color: var(--muted); }
+  .pill { display: inline-flex; align-items: center; border-radius: 999px; padding: 12px 20px; font-weight: 600; font-size: 14px; }
+  .pill--solid { background: var(--text); color: #2a1726; }
+  .pill--ghost { border: 1px solid var(--line); }
+
+  .title { position: absolute; left: 0; right: 0; top: 14svh; text-align: center; z-index: 4; will-change: transform, opacity; }
+  .title .eyebrow { font: 500 11px/1 "JetBrains Mono"; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+  .title h1 { font: 400 clamp(84px, 15vw, 220px)/.9 Gloock; letter-spacing: -0.03em; margin-top: 10px; }
+  .title p { color: var(--muted); margin-top: 12px; }
+
+  .side { position: absolute; z-index: 6; max-width: 330px; opacity: var(--o, 0); translate: 0 calc((1 - var(--o, 0)) * 18px); }
+  .side--l { left: clamp(18px, 4vw, 56px); top: 26svh; }
+  .side--r { right: clamp(18px, 4vw, 56px); top: 30svh; text-align: right; }
+  .side h2 { font: 400 clamp(36px, 4.2vw, 60px)/1 Gloock; letter-spacing: -0.02em; }
+  .side h2 em { font: italic 400 1.05em/1 "Instrument Serif"; color: var(--accent); }
+  .side p { color: var(--muted); margin-top: 12px; }
+  .card { display: inline-block; text-align: left; padding: 18px 20px; border-radius: 28px; background: rgba(30,18,30,.55); border: 1px solid var(--line); backdrop-filter: blur(10px); }
+  .card small { font: 500 11px/1 "JetBrains Mono"; letter-spacing: .16em; color: var(--accent); }
+  .card h3 { font: 400 32px/1 Gloock; margin: 8px 0 6px; }
+  .card p { font-size: 13px; margin: 0 0 14px; }
+  .ctas { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+
+  .foot { position: absolute; left: 0; right: 0; bottom: 20px; z-index: 8; display: flex; justify-content: space-between; padding: 0 clamp(18px, 4vw, 48px); font: 500 11px/1 "JetBrains Mono"; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
+
+  .after { min-height: 60svh; display: grid; place-items: center; text-align: center; padding: 80px 24px; color: #8f7f8a; background: #0f0a10; }
+  .after small { display: block; margin-top: 14px; font-size: 12px; opacity: .7; }
+
+  @media (max-width: 860px) {
+    .links { display: none; }
+    .title { top: 12svh; }
+    .side--l { top: 78px; left: 18px; right: 18px; max-width: none; }
+    .side--l h2 { font-size: 30px; }
+    .side--l p, .side--l .ctas { display: none; }
+    .side--r { top: auto; bottom: 64px; left: 18px; right: 18px; max-width: none; text-align: left; }
+    .side--r .card { display: block; }
+    .disc { width: min(62vw, 34svh); }
+  }
+</style>
+</head>
+<body>
+<section class="stage" id="stage">
+  <div class="pin">
+    <div class="sky" id="sky"><div class="stars" id="stars"></div></div>
+
+    <div class="disc" id="disc">
+      <img alt="Pizza margherita vista dall'alto"
+        src="../img/pizze/margherita.webp"
+        srcset="../img/pizze/margherita-720.webp 720w, ../img/pizze/margherita.webp 1200w"
+        sizes="(max-width: 860px) 62vw, 38vw">
+    </div>
+
+    <!-- Etna: stesso riquadro 1600x900 per tutti gli strati, così restano allineati -->
+    <svg class="layer" id="far" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><filter id="blur"><feGaussianBlur stdDeviation="14"/></filter><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+      <path d="M800 312 C 830 250, 900 210, 1010 180 C 1120 150, 1240 170, 1360 150" fill="none" stroke="rgba(255,230,210,.22)" stroke-width="46" stroke-linecap="round" filter="url(#blur)"/>
+      <path fill="#4a3150" d="M0 640 C 180 600, 330 540, 470 480 C 560 440, 640 380, 720 330 L 760 316 L 842 314 L 880 330 C 960 380, 1050 432, 1160 480 C 1230 512, 1280 520, 1320 516 C 1370 512, 1420 540, 1600 600 L 1600 900 L 0 900 Z"/>
+      <path d="M812 318 C 820 360, 846 392, 860 430 C 874 468, 900 492, 930 530" fill="none" stroke="#ff8a3c" stroke-width="5" stroke-linecap="round" opacity=".7" filter="url(#glow)"/>
+      <path d="M812 318 C 820 360, 846 392, 860 430 C 874 468, 900 492, 930 530" fill="none" stroke="#ffd08a" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+    </svg>
+    <svg class="layer" id="mid" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path fill="#30203a" d="M0 700 C 160 660, 300 690, 460 650 C 600 616, 720 660, 880 640 C 1040 620, 1180 668, 1340 640 C 1450 620, 1530 640, 1600 650 L 1600 900 L 0 900 Z"/>
+    </svg>
+    <svg class="layer" id="near" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g fill="#170e19">
+        <path d="M0 780 C 200 760, 420 770, 600 752 C 800 734, 1000 760, 1200 748 C 1380 738, 1500 752, 1600 760 L 1600 900 L 0 900 Z"/>
+        <!-- tetti di Adrano e la torre normanna -->
+        <rect x="560" y="712" width="60" height="50"/><rect x="624" y="724" width="48" height="40"/><rect x="676" y="704" width="40" height="60"/>
+        <path d="M740 640 h80 v-14 h-12 v8 h-14 v-8 h-12 v8 h-14 v-8 h-12 v8 h-16 Z M744 640 h72 v120 h-72 Z"/>
+        <rect x="830" y="716" width="56" height="46"/><rect x="890" y="700" width="34" height="62"/>
+        <path d="M940 760 v-44 a 28 28 0 0 1 56 0 v44 Z"/><rect x="964" y="672" width="8" height="18"/>
+        <rect x="1004" y="720" width="70" height="42"/><rect x="1078" y="730" width="44" height="32"/>
+        <rect x="430" y="728" width="52" height="34"/><rect x="486" y="716" width="40" height="46"/>
+      </g>
+      <g fill="#ffcf8a" opacity=".75">
+        <rect x="578" y="728" width="6" height="8"/><rect x="690" y="720" width="6" height="8"/><rect x="772" y="672" width="5" height="9"/><rect x="848" y="730" width="6" height="8"/><rect x="1022" y="734" width="6" height="8"/><rect x="500" y="730" width="6" height="8"/><rect x="902" y="716" width="5" height="8"/>
+      </g>
+    </svg>
+
+    <nav>
+      <a class="logo" href="#">Ruota</a>
+      <div class="links"><a href="#">Le pizze</a><a href="#">La sera</a><a href="#">Dove siamo</a></div>
+      <a class="pill pill--solid" href="#">Ordina</a>
+    </nav>
+
+    <div class="title" id="title">
+      <div class="eyebrow">Pizzeria a legna · Adrano</div>
+      <h1>Ruota</h1>
+      <p>Sul versante ovest dell'Etna, dal 2026 (anno di prova).</p>
+    </div>
+
+    <div class="side side--l" id="sideL">
+      <h2>Sorge ogni sera alle <em>19:00</em></h2>
+      <p>Impasto di 48 ore, farina di grani siciliani, forno a legna d'arancio.</p>
+      <div class="ctas"><a class="pill pill--solid" href="#">Ordina su WhatsApp</a><a class="pill pill--ghost" href="#">Il menu</a></div>
+    </div>
+    <div class="side side--r" id="sideR">
+      <div class="card">
+        <small>LA PIZZA DI STASERA · 01/04</small>
+        <h3>Margherita</h3>
+        <p>Pomodoro San Marzano, fiordilatte, basilico, olio dell'Etna.</p>
+        <a class="pill pill--solid" style="padding:9px 16px;font-size:13px" href="#">+ Aggiungi · € 7,50*</a>
+      </div>
+    </div>
+
+    <div class="foot"><span>Scorri</span><span>* prezzi di prova</span></div>
+  </div>
+</section>
+
+<section class="after">
+  <div>Qui sotto continuerebbe il sito (menu, impasto, ordine, orari).
+    <small>Bozza B · foto segnaposto: Sarah Stierch, CC0, Wikimedia Commons · paesaggio disegnato in SVG</small></div>
+</section>
+
+<script>
+  const stage = document.getElementById('stage');
+  const $ = (id) => document.getElementById(id);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const range = (v, a, b) => clamp((v - a) / (b - a));
+  const ease = (t) => 1 - (1 - t) ** 3;
+
+  function frame() {
+    const r = stage.getBoundingClientRect();
+    const H = innerHeight;
+    const p = clamp(-r.top / Math.max(1, r.height - H));
+    const rise = ease(range(p, 0.05, 0.75));
+    const d = $('disc').offsetWidth;
+    const mobile = innerWidth < 860;
+    const startY = H * 0.82, endY = mobile ? H * 0.35 : H * 0.33;   // centro della pizza
+    const y = startY + (endY - startY) * rise - d / 2;
+    $('disc').style.transform = `translate(-50%, ${y}px) rotate(${reduced ? 0 : p * 140}deg)`;
+    $('sky').style.setProperty('--k', `${Math.round(rise * 100)}%`);
+    $('stars').style.setProperty('--stars', 1 - rise);
+    // strati: il vicino si muove più del lontano
+    $('far').style.transform = `translateY(${rise * H * 0.03}px)`;
+    $('mid').style.transform = `translateY(${rise * H * 0.07}px)`;
+    $('near').style.transform = `translateY(${rise * H * 0.12}px)`;
+    const t = range(p, 0.1, 0.4);
+    $('title').style.opacity = 1 - t;
+    $('title').style.transform = `translateY(${-t * 60}px)`;
+    $('sideL').style.setProperty('--o', range(p, 0.45, 0.65));
+    $('sideR').style.setProperty('--o', range(p, 0.62, 0.8));
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+</script>
+</body>
+</html>

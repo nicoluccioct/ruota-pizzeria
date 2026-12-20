@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bozza A · Il forno · Ruota</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* BOZZA A — "Il forno". Idea: lo scroll cuoce la pizza. Timer 0:00 → 1:30, la pizza gira
+     sulla pala e passa da cruda a dorata. Foto segnaposto (vedi piè di pagina). */
+  html, body { background: #0e0a08; }
+  :root {
+    --ink: #0e0a08; --text: #f4eadc; --muted: #a8998a; --ember: #ff6b1a; --line: rgba(244,234,220,.12);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { color: var(--text); font: 400 16px/1.55 Inter, system-ui, sans-serif; letter-spacing: -0.01em; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+
+  .stage { height: 360svh; position: relative; }
+  .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+
+  nav { position: absolute; inset: 0 0 auto 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 22px clamp(18px, 4vw, 48px); }
+  .logo { font: 900 28px/1 "Big Shoulders Display"; letter-spacing: .02em; display: flex; align-items: center; gap: 10px; }
+  .logo i { width: 10px; height: 10px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 14px var(--ember); }
+  .links { display: flex; gap: 28px; font: 500 12px/1 "JetBrains Mono"; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .pill { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 12px 20px; font-weight: 600; font-size: 14px; }
+  .pill--solid { background: var(--ember); color: #1a0b03; }
+  .pill--ghost { border: 1px solid var(--line); color: var(--text); }
+
+  /* La bocca del forno */
+  .oven { position: absolute; left: 50%; bottom: -6svh; transform: translateX(-50%); width: min(78vw, 980px); height: 78svh; }
+  .arch { position: absolute; inset: 0; border-radius: 50% 50% 0 0 / 62% 62% 0 0; overflow: hidden;
+    background:
+      radial-gradient(60% 55% at 50% 92%, rgba(255,150,70,var(--glow,.55)) 0%, rgba(190,62,14,calc(var(--glow,.55) * .85)) 42%, rgba(40,14,6,.95) 72%, #120806 100%); }
+  .arch::before { /* mattoni, appena accennati */ content: ""; position: absolute; inset: 0; opacity: .18;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 38px, rgba(0,0,0,.9) 38px 40px),
+      repeating-linear-gradient(90deg, transparent 0 88px, rgba(0,0,0,.9) 88px 90px); mix-blend-mode: multiply; }
+  .rim { position: absolute; inset: -14px -14px 0 -14px; border-radius: 50% 50% 0 0 / 62% 62% 0 0; border: 14px solid #2a1c15; border-bottom: 0; box-shadow: inset 0 0 0 1px rgba(255,140,60,.18); }
+  canvas.embers { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+  .disc { position: absolute; left: 50%; bottom: 7svh; width: min(44vw, 50svh); aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+    translate: -50% 0; box-shadow: 0 30px 60px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.04); will-change: transform, filter; }
+  .disc img { position: absolute; left: 50%; top: 50%; height: var(--h); width: auto; transform: translate(var(--tx), var(--ty)); }
+  .peel { position: absolute; left: 50%; bottom: -2svh; width: 7vw; min-width: 46px; height: 16svh; translate: -50% 0; background: linear-gradient(90deg, #6b4526, #8a5a33 50%, #5e3b20); border-radius: 6px 6px 0 0; z-index: -1; }
+
+  .copy { position: absolute; left: clamp(18px, 4vw, 48px); top: 50%; translate: 0 -50%; max-width: 360px; z-index: 5; }
+  .eyebrow { font: 500 11px/1 "JetBrains Mono"; letter-spacing: .2em; text-transform: uppercase; color: var(--ember); }
+  h1 { font: 900 clamp(48px, 6.4vw, 96px)/.92 "Big Shoulders Display"; text-transform: uppercase; letter-spacing: -0.01em; margin: 16px 0 18px; }
+  h1 em { font: italic 400 1.02em/1 "Instrument Serif"; text-transform: none; color: var(--ember); letter-spacing: -0.02em; }
+  .sub { color: var(--muted); max-width: 32ch; }
+  .ctas { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
+
+  .readout { position: absolute; right: clamp(18px, 4vw, 48px); top: 50%; translate: 0 -50%; z-index: 5; width: 230px; font-family: "JetBrains Mono"; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .row b { font: 500 24px/1 "JetBrains Mono"; letter-spacing: 0; color: var(--text); font-variant-numeric: tabular-nums; }
+  .row b.hot { color: var(--ember); }
+  .card { margin-top: 18px; padding: 18px; border-radius: 28px; background: rgba(28,20,16,.72); border: 1px solid var(--line); backdrop-filter: blur(8px);
+    opacity: var(--done, 0); translate: 0 calc((1 - var(--done, 0)) * 16px); transition: none; font-family: Inter; }
+  .card small { font: 500 11px/1 "JetBrains Mono"; letter-spacing: .16em; color: var(--ember); }
+  .card h3 { font: 900 30px/1 "Big Shoulders Display"; text-transform: uppercase; margin: 8px 0 6px; }
+  .card p { font-size: 13px; color: var(--muted); letter-spacing: 0; text-transform: none; }
+  .card .price { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-size: 15px; color: var(--text); }
+
+  .foot { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 6; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(18px, 4vw, 48px); font: 500 11px/1 "JetBrains Mono"; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
+  .bar { flex: 0 1 220px; height: 2px; background: var(--line); margin: 0 16px; position: relative; overflow: hidden; }
+  .bar i { position: absolute; inset: 0; background: var(--ember); transform-origin: left; transform: scaleX(var(--p, 0)); }
+
+  .after { min-height: 60svh; display: grid; place-items: center; text-align: center; padding: 80px 24px; color: var(--muted); border-top: 1px solid var(--line); }
+  .after small { display: block; margin-top: 14px; font-size: 12px; opacity: .7; }
+
+  @media (max-width: 860px) {
+    .links { display: none; }
+    .copy { top: 96px; translate: 0 0; max-width: none; right: 18px; }
+    h1 { font-size: clamp(44px, 13vw, 64px); margin: 12px 0 10px; }
+    .sub, .ctas { display: none; }
+    .readout { top: auto; bottom: 54px; translate: 0 0; left: 18px; right: 18px; width: auto; display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+    .row b { font-size: 18px; }
+    .card { display: none; }
+    .oven { width: 112vw; height: 60svh; bottom: 12svh; }
+    .disc { width: min(70vw, 40svh); bottom: 6svh; }
+    .peel, .foot > span:first-child, .foot > span:last-child { display: none; }
+    .foot { justify-content: center; bottom: 22px; }
+    .readout { bottom: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) { canvas.embers { display: none; } }
+</style>
+</head>
+<body>
+<section class="stage" id="stage">
+  <div class="pin">
+    <nav>
+      <a class="logo" href="#"><i></i>RUOTA</a>
+      <div class="links"><a href="#">Le pizze</a><a href="#">Il forno</a><a href="#">Dove siamo</a></div>
+      <a class="pill pill--solid" href="#">Ordina</a>
+    </nav>
+
+    <div class="oven">
+      <div class="rim"></div>
+      <div class="arch" id="arch"><canvas class="embers" id="embers"></canvas></div>
+      <div class="peel"></div>
+      <div class="disc" id="disc">
+        <img id="pimg" alt="Pizza margherita vista dall'alto"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Gabacool_Provisions_-_July_2024_-_Sarah_Stierch_04.jpg/960px-Gabacool_Provisions_-_July_2024_-_Sarah_Stierch_04.jpg"
+          style="--h:125%; --tx:-51%; --ty:-48.2%">
+      </div>
+    </div>
+
+    <div class="copy">
+      <div class="eyebrow">Forno a legna · Adrano</div>
+      <h1>Novanta secondi nel <em>fuoco</em></h1>
+      <p class="sub">Pizza napoletana cotta a legna di faggio e d'arancio. Scorri: la stai cuocendo tu.</p>
+      <div class="ctas"><a class="pill pill--solid" href="#">Ordina su WhatsApp</a><a class="pill pill--ghost" href="#">Il menu</a></div>
+    </div>
+
+    <div class="readout" id="readout">
+      <div class="row">Cottura <b id="t">0:00</b></div>
+      <div class="row">Forno <b class="hot" id="temp">430°</b></div>
+      <div class="row">Giri <b id="turns">0</b></div>
+      <div class="row">Pizza <b id="num">01/04</b></div>
+      <div class="card" id="card">
+        <small>PRONTA · 01</small>
+        <h3>Margherita</h3>
+        <p>Pomodoro San Marzano, fiordilatte di Agerola, basilico, olio dell'Etna.</p>
+        <div class="price"><span>€ 7,50 <span style="color:var(--muted);font-size:11px">(prezzo di prova)</span></span><a class="pill pill--solid" style="padding:8px 14px;font-size:13px" href="#">+ Aggiungi</a></div>
+      </div>
+    </div>
+
+    <div class="foot"><span>Scorri per cuocere</span><span class="bar"><i id="bar"></i></span><span id="foot-n">01 — 04</span></div>
+  </div>
+</section>
+
+<section class="after">
+  <div>Qui sotto continuerebbe il sito (menu, impasto, ordine, orari).
+    <small>Bozza A · foto segnaposto: Sarah Stierch, CC0, Wikimedia Commons</small></div>
+</section>
+
+<script>
+  const stage = document.getElementById('stage');
+  const disc = document.getElementById('disc');
+  const arch = document.getElementById('arch');
+  const $ = (id) => document.getElementById(id);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+  function frame() {
+    const r = stage.getBoundingClientRect();
+    const p = clamp(-r.top / Math.max(1, r.height - innerHeight));
+    const cook = clamp(p / 0.85);                      // 0 → 1 durante la cottura, poi pausa "pronta"
+    const secs = Math.round(cook * 90);
+    $('t').textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+    $('temp').textContent = `${Math.round(430 + cook * 55)}°`;
+    $('turns').textContent = Math.floor(cook * 6);
+    $('bar').style.setProperty('--p', p);
+    // da cruda a dorata: meno saturazione e più chiara all'inizio, piena alla fine
+    const f = `saturate(${0.45 + cook * 0.75}) brightness(${1.18 - cook * 0.2}) contrast(${0.9 + cook * 0.18})`;
+    disc.style.filter = f;
+    disc.style.transform = reduced ? 'none' : `rotate(${cook * 6 * 60}deg)`;
+    arch.style.setProperty('--glow', (0.4 + cook * 0.45).toFixed(3));
+    $('readout').style.setProperty('--done', clamp((p - 0.8) / 0.12));
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // Braci che salgono dalla bocca del forno
+  const cv = $('embers'), ctx = cv.getContext('2d');
+  let W, H, parts = [];
+  function size() { const d = Math.min(2, devicePixelRatio); W = cv.width = cv.clientWidth * d; H = cv.height = cv.clientHeight * d; }
+  size(); addEventListener('resize', size);
+  for (let i = 0; i < 70; i++) parts.push({ x: Math.random(), y: Math.random(), s: Math.random() * 2 + .6, v: Math.random() * .0016 + .0006, w: Math.random() * 6 });
+  function embers(t) {
+    ctx.clearRect(0, 0, W, H);
+    for (const e of parts) {
+      e.y -= e.v; if (e.y < 0) { e.y = 1; e.x = .2 + Math.random() * .6; }
+      const x = (e.x + Math.sin(t / 900 + e.w) * .01) * W, y = e.y * H;
+      ctx.fillStyle = `rgba(255,${120 + e.w * 15},40,${e.y * .9})`;
+      ctx.beginPath(); ctx.arc(x, y, e.s * (W / 900), 0, 6.283); ctx.fill();
+    }
+    if (!reduced) requestAnimationFrame(embers);
+  }
+  requestAnimationFrame(embers);
+</script>
+</body>
+</html>

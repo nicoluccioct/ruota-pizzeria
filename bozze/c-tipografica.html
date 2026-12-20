@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bozza C · Tipografica · Ruota</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  /* BOZZA C — "Tipografica". Idea: il nome della pizza, enorme, si apre in due attorno alla
+     pizza che gira; scorrendo le due metà escono di lato ed entra la pizza successiva. */
+  html, body { background: #efe7da; }
+  :root { --paper: #efe7da; --ink: #1d1712; --muted: #6f6357; --red: #c8361d; --line: rgba(29,23,18,.14); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { color: var(--ink); font: 400 16px/1.55 Inter, system-ui, sans-serif; letter-spacing: -0.01em; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+
+  .stage { height: 400svh; position: relative; }
+  .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+
+  nav { position: absolute; inset: 0 0 auto 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 22px clamp(18px, 4vw, 48px); }
+  .logo { font: 900 22px/1 Archivo; font-stretch: 125%; letter-spacing: -0.02em; }
+  .logo span { color: var(--red); }
+  .links { display: flex; gap: 28px; font: 500 11px/1 "JetBrains Mono"; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .pill { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 12px 20px; font-weight: 600; font-size: 14px; }
+  .pill--solid { background: var(--ink); color: var(--paper); }
+  .pill--red { background: var(--red); color: #fff6ee; }
+
+  .tag { position: absolute; left: 0; right: 0; top: 13svh; text-align: center; font: 400 clamp(22px, 2.4vw, 32px)/1.1 "Instrument Serif"; color: var(--muted); z-index: 3; }
+  .tag em { font-style: italic; color: var(--red); }
+
+  .word { position: absolute; top: 50%; z-index: 2; font-weight: 900; font-family: Archivo; font-stretch: 125%; line-height: .8; letter-spacing: -0.035em; color: var(--red); white-space: nowrap; will-change: transform, opacity; }
+  .word--l { right: calc(50% + var(--gap)); text-align: right; }
+  .word--r { left: calc(50% + var(--gap)); }
+
+  .disc { position: absolute; left: 50%; top: 50%; width: var(--d); aspect-ratio: 1; border-radius: 50%; overflow: hidden; z-index: 3;
+    box-shadow: 0 34px 60px -20px rgba(60,30,10,.45), 0 0 0 1px rgba(0,0,0,.04); will-change: transform; }
+  .disc img { position: absolute; left: 50%; top: 50%; height: var(--h); width: auto; transform: translate(var(--tx), var(--ty)); }
+
+  .card { position: absolute; left: clamp(18px, 4vw, 48px); bottom: 34px; width: 330px; z-index: 5; }
+  .card small { font: 500 11px/1 "JetBrains Mono"; letter-spacing: .16em; color: var(--red); }
+  .card h3 { font: italic 400 40px/1 "Instrument Serif"; margin: 8px 0 12px; }
+  .ing { list-style: none; font-size: 14px; }
+  .ing li { display: flex; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+  .ing li span:last-child { margin-left: auto; color: var(--muted); font: 500 11px/1.9 "JetBrains Mono"; letter-spacing: .1em; }
+  .order { position: absolute; right: clamp(18px, 4vw, 48px); bottom: 34px; z-index: 5; text-align: right; }
+  .order .n { font: 500 11px/1 "JetBrains Mono"; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
+  .order .price { font: 900 44px/1 Archivo; font-stretch: 125%; letter-spacing: -0.03em; margin: 10px 0 14px; font-variant-numeric: tabular-nums; }
+  .order .price small { font: 400 12px/1 Inter; letter-spacing: 0; color: var(--muted); display: block; margin-top: 4px; }
+  .dots { display: flex; gap: 6px; justify-content: flex-end; margin-top: 16px; }
+  .dots i { width: 22px; height: 3px; border-radius: 2px; background: var(--line); }
+  .dots i.on { background: var(--red); }
+
+  .after { min-height: 60svh; display: grid; place-items: center; text-align: center; padding: 80px 24px; color: var(--muted); border-top: 1px solid var(--line); }
+  .after small { display: block; margin-top: 14px; font-size: 12px; opacity: .8; }
+
+  @media (max-width: 860px) {
+    .links { display: none; }
+    .tag { top: 76px; font-size: 20px; }
+    .word--l { right: auto; left: 50%; text-align: center; }
+    .word--r { display: none; }
+    .card { left: 18px; right: 18px; width: auto; bottom: 22px; }
+    .card h3 { font-size: 32px; margin: 6px 0 8px; }
+    .ing li:nth-child(n+3) { display: none; }
+    .order { top: auto; bottom: auto; right: 18px; top: 112px; display: none; }
+  }
+</style>
+</head>
+<body>
+<section class="stage" id="stage">
+  <div class="pin" id="pin">
+    <nav>
+      <a class="logo" href="#">RUOTA<span>.</span></a>
+      <div class="links"><a href="#">Le pizze</a><a href="#">L'impasto</a><a href="#">Dove siamo</a></div>
+      <a class="pill pill--solid" href="#">Ordina</a>
+    </nav>
+
+    <h1 class="tag">Quattro pizze, una <em>ruota</em>. Adrano, forno a legna.</h1>
+
+    <div class="word word--l" id="wl">MARGHE</div>
+    <div class="disc" id="disc"><img id="pimg" alt="Pizza vista dall'alto" src="" style=""></div>
+    <div class="word word--r" id="wr">RITA</div>
+
+    <div class="card">
+      <small id="cnum">N° 01 · LA CLASSICA</small>
+      <h3 id="cname">Margherita</h3>
+      <ul class="ing" id="cing"></ul>
+    </div>
+    <div class="order">
+      <div class="n">Il tuo ordine · 0 pizze</div>
+      <div class="price" id="cprice">€ 7,50<small>prezzo di prova</small></div>
+      <a class="pill pill--red" href="#">+ Aggiungi all'ordine</a>
+      <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="after">
+  <div>Qui sotto continuerebbe il sito (menu, impasto, ordine, orari).
+    <small>Bozza C · foto segnaposto: Sarah Stierch, CC0, Wikimedia Commons (la seconda foto fa finta di essere la "Bronte")</small></div>
+</section>
+
+<script>
+  const PIZZE = [
+    { l: 'MARGHE', r: 'RITA', n: 'N° 01 · LA CLASSICA', name: 'Margherita', price: '€ 7,50',
+      ing: [['Pomodoro San Marzano', 'DOP'], ['Fiordilatte', 'Agerola'], ['Basilico', 'fresco'], ['Olio', 'Etna']],
+      img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Gabacool_Provisions_-_July_2024_-_Sarah_Stierch_04.jpg/960px-Gabacool_Provisions_-_July_2024_-_Sarah_Stierch_04.jpg', h: '125%', tx: '-51%', ty: '-48.2%' },
+    { l: 'BRON', r: 'TE', n: 'N° 02 · LA VERDE', name: 'Bronte', price: '€ 11,00',
+      ing: [['Crema di pistacchio', 'Bronte'], ['Mortadella', 'IGP'], ['Stracciatella', 'a crudo'], ['Granella', 'tostata']],
+      img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Forge_Napa_-_October_2025_-_Sarah_Stierch_06.jpg/960px-Forge_Napa_-_October_2025_-_Sarah_Stierch_06.jpg', h: '122%', tx: '-50.6%', ty: '-49.8%' },
+  ];
+  const $ = (id) => document.getElementById(id);
+  const stage = $('stage'), pin = $('pin');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const range = (v, a, b) => clamp((v - a) / (b - a));
+  const ease = (t) => 1 - (1 - t) ** 3;
+  let current = -1, fs = 100;
+
+  function show(i) {
+    if (i === current) return; current = i;
+    const z = PIZZE[i], img = $('pimg');
+    img.src = z.img; img.style.setProperty('--h', z.h); img.style.setProperty('--tx', z.tx); img.style.setProperty('--ty', z.ty);
+    $('wl').textContent = innerWidth < 860 ? z.l + z.r : z.l; $('wr').textContent = z.r;
+    $('cnum').textContent = z.n; $('cname').textContent = z.name; $('cprice').firstChild.textContent = z.price;
+    $('cing').innerHTML = z.ing.map(([a, b]) => `<li><span>${a}</span><span>${b.toUpperCase()}</span></li>`).join('');
+    [...$('dots').children].forEach((d, k) => d.classList.toggle('on', k === i));
+    fit();
+  }
+
+  // Misura il testo vero e lo scala alla larghezza disponibile (niente stime con vw)
+  function fit() {
+    const W = innerWidth, H = innerHeight, mobile = W < 860;
+    const d = mobile ? Math.min(W * 0.8, H * 0.42) : Math.min(W * 0.34, H * 0.5);
+    const gap = d / 2 + (mobile ? 0 : W * 0.012);
+    pin.style.setProperty('--d', d + 'px'); pin.style.setProperty('--gap', gap + 'px');
+    const room = mobile ? W - 36 : W / 2 - gap - Math.max(18, W * 0.04);
+    let best = Infinity;
+    for (const el of [$('wl'), $('wr')]) {
+      if (getComputedStyle(el).display === 'none') continue;
+      el.style.fontSize = '100px';
+      best = Math.min(best, (room / el.scrollWidth) * 100);
+    }
+    fs = Math.min(best, mobile ? 140 : 300);
+    $('wl').style.fontSize = $('wr').style.fontSize = fs + 'px';
+  }
+  addEventListener('resize', () => { const c = current; current = -1; show(c < 0 ? 0 : c); });
+  document.fonts.ready.then(fit);
+  show(0);
+
+  function frame() {
+    const r = stage.getBoundingClientRect();
+    const p = clamp(-r.top / Math.max(1, r.height - innerHeight));
+    const mobile = innerWidth < 860;
+    show(p < 0.5 ? 0 : 1);
+    // uscita (0.40→0.50) e entrata (0.50→0.62) delle metà della parola
+    const out = range(p, 0.40, 0.50), inn = ease(range(p, 0.50, 0.62));
+    const s = p < 0.5 ? out : 1 - inn;                  // 0 = al suo posto, 1 = fuori scena
+    const push = s * innerWidth * 0.5;
+    const yWord = mobile ? -innerHeight * 0.5 + 118 : -fs * 0.4;
+    if (mobile) {
+      $('wl').style.transform = `translate(calc(-50% + ${-push}px), ${yWord}px)`;
+    } else {
+      $('wl').style.transform = `translate(${-push}px, ${yWord}px)`;
+      $('wr').style.transform = `translate(${push}px, ${yWord}px)`;
+    }
+    $('wl').style.opacity = $('wr').style.opacity = 1 - s;
+    const spin = reduced ? 0 : p * 540 + s * 120;
+    const sc = 1 - s * 0.18;
+    const dy = mobile ? innerHeight * 0.0 : 0;
+    $('disc').style.transform = `translate(-50%, calc(-50% + ${dy}px)) rotate(${spin}deg) scale(${sc})`;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+</script>
+</body>
+</html>

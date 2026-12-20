@@ -1,0 +1,11 @@
+# File di sistema del Mac
+.DS_Store
+
+# Restano solo sul computer (pesanti o di lavoro):
+# originali delle immagini (circa 9 MB l'una), screenshot dei controlli,
+# il file unico per il cliente (si rifà con strumenti/crea-file-cliente.py) e il piano di lavoro
+img/pizze/originali/
+img/ingredienti/originali/
+shots/
+per-il-cliente/
+plan.md
